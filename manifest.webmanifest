@@ -1,1 +1,18 @@
-{"name":"Delyse Todo","short_name":"Delyse Todo","description":"Sổ việc hằng ngày của Delyse Computer – ghi bằng giọng nói","lang":"vi","start_url":"./","scope":"./","display":"standalone","background_color":"#F7F4EF","theme_color":"#F26A1B","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
+{
+ "id": "./",
+ "name": "Delyse Day",
+ "short_name": "Delyse Day",
+ "description": "Sổ việc hằng ngày của Delyse Computer: ghi bằng giọng nói, tick việc xong, đồng bộ realtime giữa điện thoại và máy tính.",
+ "lang": "vi",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#ffd8b4",
+ "theme_color": "#F26A1B",
+ "icons": [
+  {"src": "a/192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+  {"src": "a/512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+  {"src": "a/m512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ]
+}

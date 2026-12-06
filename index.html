@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Delyse Todo</title>
+<title>Delyse Day</title>
 <meta name="theme-color" content="#F26A1B">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Delyse Todo">
+<meta name="apple-mobile-web-app-title" content="Delyse Day">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="a/192.png">
+<link rel="apple-touch-icon" href="a/180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -24,7 +24,9 @@
 --ok:light-dark(#1F8A4C,#4CC27F);--bad:#D93B2B;--sh:0 1px 2px rgba(60,30,10,.06),0 6px 20px rgba(60,30,10,.06)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink)}
+html,body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;overscroll-behavior-x:none}
+html{touch-action:pan-y pinch-zoom}
+body{width:100%;position:relative}
 body{font:16px/1.5 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
@@ -32,7 +34,7 @@ button{cursor:pointer;border:0;background:none}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px}
 header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 0 8px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
-.logo{width:34px;height:34px;border-radius:10px;background:var(--or);display:grid;place-items:center;color:#fff}
+.logo{width:34px;height:34px;border-radius:9px;display:block;box-shadow:0 1px 3px rgba(120,50,10,.25)}
 .brand small{font-weight:500;color:var(--mute);font-size:13px}
 .sync{margin-left:auto;font-size:12px;font-weight:600;padding:3px 9px 3px 20px;border-radius:20px;background:var(--card);border:1px solid var(--line);color:var(--mute);position:relative;white-space:nowrap}
 .sync::before{content:"";position:absolute;left:8px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#aaa}
@@ -55,7 +57,14 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + 
 .banner{display:flex;gap:10px;align-items:center;background:var(--or2);border-radius:14px;padding:10px 12px;margin-bottom:12px;font-size:14px}
 .banner b{color:var(--or)}.banner button{margin-left:auto;background:var(--or);color:#fff;border-radius:10px;padding:8px 12px;font-weight:600;font-size:14px;white-space:nowrap}
 .list{display:flex;flex-direction:column;gap:8px}
-.task{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:var(--sh)}
+.sw{position:relative;border-radius:16px;overflow:hidden;box-shadow:var(--sh)}
+.sw:not(.open):not(.drag) .acts{visibility:hidden}
+.task{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:16px;padding:12px 14px;position:relative;z-index:1;transition:transform .22s ease;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.sw.drag .task{transition:none}
+.acts{position:absolute;top:0;bottom:0;right:0;display:flex;z-index:0}
+.acts button{width:76px;color:#fff;font-weight:700;font-size:13.5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.acts .ed{background:#8A817A}.acts .dl{background:var(--bad)}
+.swhint{font-size:12.5px;color:var(--mute);text-align:center;margin:10px 0 0}
 .tick{flex:none;width:30px;height:30px;border-radius:50%;border:2.5px solid var(--or);display:grid;place-items:center;margin-top:1px;transition:.15s}
 .tick svg{opacity:0;transition:.15s}
 .task.done .tick{background:var(--ok);border-color:var(--ok)}.task.done .tick svg{opacity:1}
@@ -68,7 +77,7 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + 
 .chip{font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:7px;background:var(--or2);color:var(--or);white-space:nowrap;display:inline-flex;gap:4px;align-items:center}
 .chip.late{background:var(--bad);color:#fff}.chip.g{background:transparent;border:1px solid var(--line);color:var(--mute)}
 .task.done .nm,.task.done .wk{text-decoration:line-through;color:var(--mute)}.task.done .pr{color:var(--ok)}
-.task.moved{opacity:.5}
+.sw.moved{opacity:.5}
 .sec{font-size:13px;font-weight:700;color:var(--mute);margin:18px 2px 8px;display:flex;justify-content:space-between}
 .empty{text-align:center;color:var(--mute);padding:36px 12px;font-size:15px}
 .empty .ex{display:inline-block;margin-top:10px;background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:10px 14px;color:var(--ink);font-size:14px}
@@ -101,14 +110,24 @@ body.noDock .dock{display:none}body.noDock{padding-bottom:calc(80px + env(safe-a
 .day{display:flex;align-items:center;gap:12px;width:100%;background:var(--card);border-radius:14px;padding:12px 14px;box-shadow:var(--sh);text-align:left;margin-bottom:8px}
 .day .d{font-weight:700}.day .s{font-size:13px;color:var(--mute)}.day .m{margin-left:auto;text-align:right;font-weight:800;color:var(--or);white-space:nowrap}
 .day .m small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--card);border-radius:13px;padding:4px;box-shadow:var(--sh)}
+.seg button{height:38px;border-radius:10px;font-weight:600;font-size:15px;color:var(--mute)}
+.seg button.on{background:var(--or);color:#fff}
+.pnav{display:flex;align-items:center;gap:8px;margin:10px 0 12px}
+.pnav b{flex:1;text-align:center;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa{flex:none;width:36px;height:36px;border-radius:10px;background:var(--card);box-shadow:var(--sh);display:grid;place-items:center;color:var(--ink)}
+.hrow{display:flex;align-items:center;gap:10px;width:100%;background:var(--card);border-radius:14px;padding:10px 14px;box-shadow:var(--sh);text-align:left;margin-bottom:6px}
+.hrow .ck{flex:none;width:22px;height:22px;border-radius:50%;background:var(--ok);display:grid;place-items:center}
+.hrow .d{font-weight:700;font-size:15px}.hrow .s{font-size:13px;color:var(--mute)}.hrow .m{margin-left:auto;font-weight:800;color:var(--ok);white-space:nowrap}
+.hnote{font-size:13px;color:var(--mute);margin:8px 2px 0}
 /* cài đặt */
 .card{background:var(--card);border-radius:16px;padding:14px 16px;box-shadow:var(--sh);margin-bottom:12px}
 .card h3{margin:0 0 8px;font-size:16px}
 .row{display:flex;align-items:center;gap:12px;padding:8px 0}
 .row p{margin:0;flex:1;font-size:14.5px}.row p small{display:block;color:var(--mute);font-size:13px}
-.sw{appearance:none;width:48px;height:28px;border-radius:20px;background:var(--line);position:relative;flex:none;transition:.2s}
-.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
-.sw:checked{background:var(--or)}.sw:checked::after{left:23px}
+.sw-t{appearance:none;width:48px;height:28px;border-radius:20px;background:var(--line);position:relative;flex:none;transition:.2s}
+.sw-t::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw-t:checked{background:var(--or)}.sw-t:checked::after{left:23px}
 .btn{height:44px;border-radius:12px;padding:0 16px;font-weight:600;background:var(--or2);color:var(--or);display:inline-flex;align-items:center;gap:6px}
 .btn.p{background:var(--or);color:#fff}.btn.d{background:transparent;color:var(--bad);border:1px solid var(--bad)}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
@@ -118,6 +137,16 @@ body.noDock .dock{display:none}body.noDock{padding-bottom:calc(80px + env(safe-a
 .help{font-size:14px;color:var(--mute)}.help li{margin:3px 0}
 .credit{text-align:center;font-size:12.5px;color:var(--mute);padding:16px 0 8px;line-height:1.6}
 .credit b{color:var(--or)}
+.grp{background:var(--card);border-radius:16px;box-shadow:var(--sh);margin-bottom:10px;overflow:hidden}
+.grp>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;min-height:64px}
+.grp>summary::-webkit-details-marker{display:none}
+.grp>summary::after{content:"";width:9px;height:9px;border-right:2.5px solid var(--mute);border-bottom:2.5px solid var(--mute);transform:rotate(45deg);margin:0 4px 4px auto;transition:transform .2s;flex:none}
+.grp[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+.gi{flex:none;width:38px;height:38px;border-radius:11px;background:var(--or2);color:var(--or);display:grid;place-items:center}
+.gt b{display:block;font-size:16px}.gt small{display:block;font-size:13px;color:var(--mute);line-height:1.35}
+.gin .card{box-shadow:none;border-radius:0;margin:0;border-top:1px solid var(--line)}
+.vgo{position:fixed;left:50%;bottom:calc(170px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:12;background:var(--or);color:#fff;border-radius:999px;padding:16px 26px;font-weight:700;font-size:17px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(242,106,27,.45)}
+.vgo[hidden]{display:none}
 /* bảng sửa */
 .sheet{position:fixed;inset:0;z-index:20;background:rgba(20,10,5,.45);display:none;align-items:flex-end;justify-content:center}
 .sheet.on{display:flex}
@@ -129,7 +158,8 @@ body.noDock .dock{display:none}body.noDock{padding-bottom:calc(80px + env(safe-a
 .f input,.f select,.f textarea{height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:16px;font-weight:500;color:var(--ink)}
 .f textarea{height:auto;padding:10px 12px;resize:vertical}
 .sheet .btns{margin-top:14px}.sheet .btns .p{flex:1;justify-content:center}
-.toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%) translateY(-20px);white-space:nowrap;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;font-size:14px;z-index:30;opacity:0;pointer-events:none;transition:.25s;display:flex;gap:12px;align-items:center;max-width:92vw}
+.toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%) translateY(-20px);background:var(--ink);color:var(--bg);padding:10px 14px;width:max-content;border-radius:12px;font-size:14px;z-index:30;opacity:0;pointer-events:none;transition:.25s;display:flex;gap:12px;align-items:center;max-width:calc(100vw - 24px)}
+.toast button{flex:none;white-space:nowrap}
 .toast.on{opacity:1;transform:translateX(-50%);pointer-events:auto}
 .toast button{color:var(--or);font-weight:700}
 .upd{display:none;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:14px;align-items:center;gap:10px}
@@ -139,7 +169,7 @@ body.noDock .dock{display:none}body.noDock{padding-bottom:calc(80px + env(safe-a
 </head>
 <body>
 <header><div class="wrap">
-  <div class="brand"><div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>Delyse Todo<span class="sync off" id="sync">Trên máy</span><small id="clock"></small></div>
+  <div class="brand"><img class="logo" src="data:image/png;base64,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" alt="">Delyse Day<span class="sync off" id="sync">Trên máy</span><small id="clock"></small></div>
   <div class="dnav" id="dnav">
     <button class="ib" id="prevD" aria-label="Ngày trước"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
     <h1 id="dTitle"></h1>
@@ -149,7 +179,7 @@ body.noDock .dock{display:none}body.noDock{padding-bottom:calc(80px + env(safe-a
 </div></header>
 
 <main class="wrap">
-  <div class="upd" id="upd">Có bản cập nhật mới cho Delyse Todo.<button id="updBtn">Cập nhật</button></div>
+  <div class="upd" id="upd">Có bản cập nhật mới cho Delyse Day.<button id="updBtn">Cập nhật</button></div>
 
   <section class="view on" id="vDay">
     <div class="sum" id="sum"></div>
@@ -159,30 +189,40 @@ body.noDock .dock{display:none}body.noDock{padding-bottom:calc(80px + env(safe-a
 
   <section class="view" id="vHist">
     <input class="search" id="q" type="search" placeholder="Tìm tên khách, công việc…" autocomplete="off">
+    <div id="hCtl">
+      <div class="seg" id="hSeg"><button data-m="day">Ngày</button><button data-m="week">Tuần</button><button data-m="month">Tháng</button></div>
+      <div class="pnav"><button class="pa" id="hPrev" aria-label="Kỳ trước"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><b id="hLabel"></b><button class="pa" id="hNext" aria-label="Kỳ sau"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
+    </div>
     <div id="hist"></div>
   </section>
 
   <section class="view" id="vSet">
-    <div class="card" id="syncCard"></div>
-    <div class="card" id="scCard" hidden></div>
-    <div class="card"><h3>Giọng nói trong app</h3>
-      <div class="row"><p>Tự thêm sau khi đọc xong<small>Tắt nếu muốn xem lại chữ trước khi thêm</small></p><input type="checkbox" class="sw" id="optAuto"></div>
-      <ul class="help">
-        <li>Đọc liền một mạch được nhiều việc: “chị Ngọc Bảo vệ sinh laptop 2 giờ chiều nay 350 nghìn, anh Thái nâng RAM 9 giờ sáng mai 900 nghìn”.</li>
-        <li>Nói “tiếp theo” để tách việc nếu cần.</li>
-        <li>Tiền hiểu được: 350k, 350 nghìn, 3 trăm rưỡi, 1tr2, 1 triệu 2, 1 củ 5, 900.000đ.</li>
-        <li>Giờ hiểu được: 14h, 14h30, 2 giờ chiều, 9 giờ rưỡi sáng mai, 3 giờ kém 15, thứ 7, 15/12. Giờ 1–6 không nói buổi sẽ hiểu là buổi chiều.</li>
-      </ul>
-    </div>
-    <div class="card"><h3>Tên khách đã nhớ</h3>
-      <p class="help" style="margin-top:0">App dùng danh sách này để viết hoa đúng tên khi bạn đọc. Bấm vào tên để xoá.</p>
-      <div class="names" id="names"></div>
-    </div>
-    <div class="card"><h3>Sao lưu dữ liệu</h3>
-      <p class="help" style="margin-top:0">Dữ liệu luôn có bản trên máy này (và trên Firebase nếu bật đồng bộ). Nên xuất file sao lưu định kỳ.</p>
-      <div class="btns"><button class="btn p" id="exp">Xuất file sao lưu</button><button class="btn" id="copyJ">Sao chép dữ liệu</button><label class="btn">Nhập file<input type="file" id="imp" accept=".json,application/json" hidden></label></div>
-      <div class="btns" style="margin-top:10px"><button class="btn d" id="wipe">Xoá toàn bộ dữ liệu</button></div>
-    </div>
+    <details class="grp" id="gConn"><summary><span class="gi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg></span><span class="gt"><b>Cài đặt kết nối</b><small>Đồng bộ realtime giữa điện thoại và máy shop</small></span></summary>
+      <div class="gin"><div class="card" id="syncCard"></div></div></details>
+    <details class="grp" id="gSc"><summary><span class="gi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/></svg></span><span class="gt"><b>Phím tắt &amp; widget</b><small>Ghi việc bằng giọng nói từ màn hình chính, nút Tác vụ</small></span></summary>
+      <div class="gin"><div class="card" id="scCard"></div></div></details>
+    <details class="grp" id="gIn"><summary><span class="gi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h7"/></svg></span><span class="gt"><b>Nhập liệu &amp; giọng nói</b><small>Tự thêm sau khi đọc, cách đọc, tên khách đã nhớ</small></span></summary>
+      <div class="gin">
+        <div class="card"><h3>Giọng nói trong app</h3>
+          <div class="row"><p>Tự thêm sau khi đọc xong<small>Tắt nếu muốn xem lại chữ trước khi thêm</small></p><input type="checkbox" class="sw-t" id="optAuto"></div>
+          <ul class="help">
+            <li>Đọc liền một mạch được nhiều việc: “chị Ngọc Bảo vệ sinh laptop hai giờ chiều ba trăm rưỡi, anh Thái nâng RAM chín giờ sáng mai chín trăm nghìn”.</li>
+            <li>Nói “tiếp theo” để tách việc nếu cần.</li>
+            <li>Tiền hiểu được: 350k, 350 nghìn, ba trăm rưỡi, hai lăm nghìn, 1tr2, một triệu hai, 1 củ 5, 900.000đ.</li>
+            <li>Giờ hiểu được: 14h, 14h30, hai giờ chiều, chín giờ rưỡi sáng mai, 3 giờ kém 15, thứ 7, 15/12. Giờ 1–6 không nói buổi sẽ hiểu là buổi chiều.</li>
+          </ul>
+        </div>
+        <div class="card"><h3>Tên khách đã nhớ</h3>
+          <p class="help" style="margin-top:0">App dùng danh sách này để viết hoa đúng tên khi bạn đọc. Bấm vào tên để xoá.</p>
+          <div class="names" id="names"></div>
+        </div>
+      </div></details>
+    <details class="grp" id="gData"><summary><span class="gi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><span class="gt"><b>Dữ liệu &amp; sao lưu</b><small>Xuất, nhập file sao lưu, xoá dữ liệu</small></span></summary>
+      <div class="gin"><div class="card"><h3>Sao lưu dữ liệu</h3>
+        <p class="help" style="margin-top:0">Dữ liệu luôn có bản trên máy này (và trên Firebase nếu bật đồng bộ). Nên xuất file sao lưu định kỳ.</p>
+        <div class="btns"><button class="btn p" id="exp">Xuất file sao lưu</button><button class="btn" id="copyJ">Sao chép dữ liệu</button><label class="btn">Nhập file<input type="file" id="imp" accept=".json,application/json" hidden></label></div>
+        <div class="btns" style="margin-top:10px"><button class="btn d" id="wipe">Xoá toàn bộ dữ liệu</button></div>
+      </div></div></details>
   </section>
   <div class="credit" id="credit"></div>
 </main>
@@ -218,6 +258,7 @@ body.noDock .dock{display:none}body.noDock{padding-bottom:calc(80px + env(safe-a
   <div class="btns"><button type="button" class="btn d" id="eDel">Xoá</button><button type="button" class="btn" id="eCancel">Huỷ</button><button class="btn p">Lưu</button></div>
 </form></div>
 <datalist id="titles"><option>Anh</option><option>Chị</option><option>Em</option><option>Cô</option><option>Chú</option><option>Bác</option><option>Ông</option><option>Bà</option><option>Công ty</option><option>Khách</option></datalist>
+<button class="vgo" id="vGo" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/></svg>Chạm để nói</button>
 <div class="toast" id="toast"><span id="toastT"></span><button id="toastB" hidden>Hoàn tác</button></div>
 
 <script>
@@ -242,10 +283,50 @@ const DP = (() => {
   const addDays = (base, n) => { const d = new Date(base); d.setDate(d.getDate() + n); return d; };
   const tail = d => { d = String(d); return +d * (d.length === 1 ? 100000 : d.length === 2 ? 10000 : 1000); };
 
+
+  /* ---------- Số đọc bằng chữ → chữ số (giống Delyse Wallet): "hai lăm nghìn", "ba trăm rưỡi", "chín giờ" ---------- */
+  const NW = { 'một':1,'mốt':1,'hai':2,'ba':3,'bốn':4,'tư':4,'năm':5,'lăm':5,'nhăm':5,'sáu':6,'bảy':7,'bẩy':7,'tám':8,'chín':9,'mười':10 };
+  const NOSTART = ['mốt','tư','lăm','nhăm'];
+  const INRUN = ['mươi','trăm','linh','lẻ'];
+  function words2num(text) {
+    const t = String(text).split(/(\s+)/);
+    const idx = []; for (let i = 0; i < t.length; i++) if (!/^\s*$/.test(t[i])) idx.push(i);
+    const low = i => lower(t[i]).replace(/[,.;:!?]+$/, '');
+    for (let a = 0; a < idx.length; a++) {
+      const w = low(idx[a]);
+      if (!(w in NW) || NOSTART.includes(w)) continue;
+      const prev = a ? low(idx[a - 1]) : '';
+      if (TITLES.includes(prev) || prev === 'thứ') continue;
+      if (w === 'năm' && a + 1 < idx.length && ['nay','ngoái','sau','trước','mới','tới'].includes(low(idx[a + 1]))) continue;
+      let h = 0, u = 0, last = '', b = a;
+      for (; b < idx.length; b++) {
+        const x = low(idx[b]);
+        if (x in NW) {
+          const d = NW[x];
+          if (b === a) u = d;
+          else if (last === 'mươi' || last === 'mười' || last === 'trăm' || last === 'linh' || last === 'lẻ') u += d;
+          else if (last in NW && u < 10) u = u * 10 + d;
+          else break;
+        } else if (x === 'mươi') u = (u || 1) * 10;
+        else if (x === 'trăm') { h += (u || 1) * 100; u = 0; }
+        else if ((x === 'linh' || x === 'lẻ') && last === 'trăm') {}
+        else break;
+        last = x;
+        if (/[,.;:!?]$/.test(t[idx[b]])) { b++; break; }
+      }
+      const end = b - 1; if (end < a) continue;
+      const tailP = (t[idx[end]].match(/[,.;:!?]+$/) || [''])[0];
+      const out = (last === 'trăm' ? `${h / 100} trăm` : String(h + u)) + tailP;
+      t[idx[a]] = out; for (let k = a + 1; k <= end; k++) { t[idx[k]] = ''; t[idx[k] - 1] = ''; }
+      a = end;
+    }
+    return t.join('').replace(/\s{2,}/g, ' ');
+  }
+
   /* ---------- Giá tiền ---------- */
   const PRICE = [
-    [new RegExp(`${B}(\\d+(?:[.,]\\d+)?)\\s*(?:tr|triệu|trieu|củ|cu|m)${NL}(?:\\s*(?:(\\d{1,3})(?!\\d)(?:\\s*(?:nghìn|ngàn|k)${NL})?|(${RUOI})${E}))?`, 'iu'),
-      m => Math.round(num(m[1]) * 1e6 + (m[2] ? tail(m[2]) : 0) + (m[3] ? 5e5 : 0))],
+    [new RegExp(`${B}(\\d+(?:[.,]\\d+)?)\\s*(?:tr|triệu|trieu|củ|cu|m)${NL}(?:\\s*(?:(\\d{1,3})(?!\\d)(\\s*trăm${NL})?(?:\\s*(?:nghìn|ngàn|k)${NL})?|(${RUOI})${E}))?`, 'iu'),
+      m => Math.round(num(m[1]) * 1e6 + (m[2] ? (m[3] ? +m[2] * 1e5 : tail(m[2])) : 0) + (m[4] ? 5e5 : 0))],
     [new RegExp(`${B}(\\d+)\\s*trăm${NL}(?:\\s*(?:(${RUOI})${E}|(\\d)(?!\\d)))?(?:\\s*(?:nghìn|ngàn|k)${NL})?`, 'iu'),
       m => +m[1] * 1e5 + (m[2] ? 5e4 : 0) + (m[3] ? +m[3] * 1e4 : 0)],
     [new RegExp(`${B}(\\d+(?:[.,]\\d+)?)\\s*(?:k|nghìn|ngàn|nghin|ngan|ng)${NL}`, 'iu'), m => Math.round(num(m[1]) * 1000)],
@@ -279,7 +360,7 @@ const DP = (() => {
     const base = opt.baseDate ? new Date(opt.baseDate + 'T00:00:00') : new Date();
     const today = opt.today ? new Date(opt.today + 'T00:00:00') : new Date();
     const names = (opt.names || []).slice().sort((a, b) => b.length - a.length);
-    let s = ' ' + String(text).replace(/^\s*(?:[-•*·]+|\d{1,2}[.)])\s+/u, '').replace(/\s+/g, ' ').trim() + ' ';
+    let s = ' ' + words2num(String(text)).replace(/^\s*(?:[-•*·]+|\d{1,2}[.)])\s+/u, '').replace(/\s+/g, ' ').trim() + ' ';
     const out = { title: '', name: '', work: '', time: null, slot: null, date: null, price: null };
     const cut = (m) => { s = s.slice(0, m.index) + ' ¦ ' + s.slice(m.index + m[0].length); };
     let m;
@@ -381,6 +462,7 @@ const DP = (() => {
     }).filter(Boolean);
     let work = segs.join(', ');
     work = work.replace(/[\p{L}\p{N}][\p{L}\p{N}.]*/gu, w => CASE[lower(w)] || w);
+    work = work.replace(/(\d+)\s*tê\s*bê(?![\p{L}])/giu, '$1TB').replace(/(\d+)\s*gi\s*(?:ga|bi|bê)(?![\p{L}])/giu, '$1GB');
     work = work.replace(/(\d+)\s*(gb|tb|mb|hz|w)(?![\p{L}])/giu, (_, n, u) => n + (lower(u) === 'hz' ? 'Hz' : lower(u) === 'w' ? 'W' : u.toUpperCase()));
     work = work.replace(/\b(core)\s+(i[3579])/gi, 'Core $2');
     for (const n of names) {
@@ -396,7 +478,7 @@ const DP = (() => {
   const hasEnd = seg => RE_TIME.test(seg) || PRICE.some(([re]) => re.test(seg));
   function split(text) {
     const res = [];
-    String(text).split(/\n|;|(?:^|\s)(?:tiếp theo|việc tiếp theo|việc tiếp|xuống dòng|việc khác|việc nữa)[,.:]?(?=\s|$)/iu).forEach(chunk => {
+    words2num(String(text)).split(/\n|;|(?:^|\s)(?:tiếp theo|việc tiếp theo|việc tiếp|xuống dòng|việc khác|việc nữa)[,.:]?(?=\s|$)/iu).forEach(chunk => {
       chunk = (chunk || '').trim(); if (!chunk) return;
       const words = chunk.split(/\s+/);
       let cur = [];
@@ -416,7 +498,7 @@ const DP = (() => {
   }
 
   function money(v) { return v == null ? '' : Math.round(v).toLocaleString('vi-VN') + 'đ'; }
-  return { parse, split, money, ymd, addDays, cap };
+  return { parse, split, money, ymd, addDays, cap, words2num };
 })();
 
 </script>
@@ -635,10 +717,10 @@ function taskHTML(t, d) {
   if (t.from) chips.push(`<span class="chip g">từ ${esc(shortD(t.from))}</span>`);
   if (t.moved) chips.push(`<span class="chip g">đã chuyển sang ${esc(shortD(t.moved))}</span>`);
   if (t.note) chips.push(`<span class="chip g">${esc(t.note)}</span>`);
-  return `<div class="task${t.done ? ' done' : ''}${t.moved ? ' moved' : ''}" data-id="${esc(t.id)}">
+  return `<div class="sw${t.moved ? ' moved' : ''}" data-id="${esc(t.id)}"><div class="acts"><button class="ed" data-act="sedit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>Sửa</button><button class="dl" data-act="sdel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Xoá</button></div><div class="task${t.done ? ' done' : ''}">
     <button class="tick" data-act="tick" aria-label="${t.done ? 'Bỏ đánh dấu' : 'Đánh dấu xong'}" ${t.moved ? 'disabled' : ''}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
     <button class="tb" data-act="edit"><div class="l1"><span class="nm">${esc(who || t.work || 'Việc')}</span>${t.price ? `<span class="pr">${esc(money(t.price))}</span>` : ''}</div>
-    ${who && t.work ? `<div class="wk">${esc(t.work)}</div>` : ''}${chips.length ? `<div class="chips">${chips.join('')}</div>` : ''}</button></div>`;
+    ${who && t.work ? `<div class="wk">${esc(t.work)}</div>` : ''}${chips.length ? `<div class="chips">${chips.join('')}</div>` : ''}</button></div></div>`;
 }
 function renderDay() {
   const d = view, list = (db.days[d] || []).slice().sort((a, b) => sortKey(a) < sortKey(b) ? -1 : 1);
@@ -659,15 +741,33 @@ function renderDay() {
   if (!list.length) {
     $('list').innerHTML = `<div class="empty">${d === today ? 'Ngày mới, danh sách đang trống.' : 'Ngày này không có việc nào.'}<br>Bấm mic rồi đọc, hoặc gõ vào ô bên dưới:<br><span class="ex">Chị Ngọc Bảo, vệ sinh laptop - 14h chiều nay - 350k</span></div>`;
   } else {
-    $('list').innerHTML = pend.map(t => taskHTML(t, d)).join('') + (fin.length ? `<div class="sec"><span>Đã xong (${fin.filter(t => t.done).length})</span><span>${money(got)}</span></div>` + fin.map(t => taskHTML(t, d)).join('') : '');
+    $('list').innerHTML = pend.map(t => taskHTML(t, d)).join('') + (fin.length ? `<div class="sec"><span>Đã xong (${fin.filter(t => t.done).length})</span><span>${money(got)}</span></div>` + fin.map(t => taskHTML(t, d)).join('') : '') + (swHintShown() ? '' : '<p class="swhint">Mẹo: vuốt một việc sang trái để Sửa hoặc Xoá nhanh</p>');
   }
   const n = (db.days[today] || []).filter(t => !t.done && !t.moved).length;
   try { if (navigator.setAppBadge) (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {}); } catch (e) {}
 }
 
-/* ================= Lịch sử ================= */
+/* ================= Lịch sử: việc đã xong theo ngày / tuần / tháng ================= */
+let hMode = 'month', hRef = todayStr();
+try { hMode = localStorage.getItem('delyseTodo.hmode') || 'month'; } catch (e) {}
+function hRange() {
+  const d = new Date(hRef + 'T00:00:00'); let a, b;
+  if (hMode === 'day') { a = d; b = DP.addDays(d, 1); }
+  else if (hMode === 'week') { a = DP.addDays(d, -((d.getDay() + 6) % 7)); b = DP.addDays(a, 7); }
+  else { a = new Date(d.getFullYear(), d.getMonth(), 1); b = new Date(d.getFullYear(), d.getMonth() + 1, 1); }
+  return [DP.ymd(a), DP.ymd(b), a, DP.addDays(b, -1)];
+}
+function hShift(n) {
+  const d = new Date(hRef + 'T00:00:00');
+  if (hMode === 'day') d.setDate(d.getDate() + n);
+  else if (hMode === 'week') d.setDate(d.getDate() + 7 * n);
+  else { d.setDate(1); d.setMonth(d.getMonth() + n); }
+  hRef = DP.ymd(d); renderHist();
+}
+const hRow = (d, t, showDate) => `<button class="hrow" data-day="${d}"><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><div class="d">${esc([t.title, t.name].filter(Boolean).join(' ') || t.work)}</div><div class="s">${esc([t.name ? t.work : '', showDate ? WDN[new Date(d + 'T00:00:00').getDay()] + ' ' + fmtD(d) : (t.time ? t.time.replace(':', 'h') : t.slot || '')].filter(Boolean).join(' · '))}</div></div><div class="m">${esc(money(t.price))}</div></button>`;
 function renderHist() {
   const q = lc($('q').value.trim());
+  $('hCtl').hidden = !!q;
   const days = Object.keys(db.days).filter(k => db.days[k].length).sort().reverse();
   if (q) {
     const hits = [];
@@ -677,24 +777,29 @@ function renderHist() {
       (hits.map(([d, t]) => `<button class="day" data-day="${d}"><div><div class="d">${esc([t.title, t.name].filter(Boolean).join(' ') || t.work)}</div><div class="s">${esc(t.work)} · ${WDN[new Date(d + 'T00:00:00').getDay()]} ${fmtD(d)}</div></div><div class="m">${esc(money(t.price))}<small>${t.done ? 'Đã xong' : 'Chưa xong'}</small></div></button>`).join('') || '<div class="empty">Không tìm thấy.</div>');
     return;
   }
-  const now = new Date(), mk = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
-  let mGot = 0, mCnt = 0;
-  for (const d of days) if (d.startsWith(mk)) for (const t of db.days[d]) if (t.done && !t.moved) { mGot += t.price || 0; mCnt++; }
-  let html = `<div class="stat"><div><span>Đã thu tháng ${now.getMonth() + 1}</span><b>${money(mGot) || '0đ'}</b></div><div><span>Việc đã xong tháng này</span><b>${mCnt}</b></div></div>`;
-  let cur = '';
-  for (const d of days) {
-    const m = d.slice(0, 7);
-    if (m !== cur) {
-      cur = m;
-      const g = days.filter(x => x.startsWith(m)).flatMap(x => db.days[x]).filter(t => t.done && !t.moved).reduce((s, t) => s + (t.price || 0), 0);
-      html += `<div class="sec"><span>Tháng ${+m.slice(5)}/${m.slice(0, 4)}</span><span>${money(g)}</span></div>`;
-    }
-    const L = db.days[d].filter(live_), dn = L.filter(t => t.done);
-    const g = dn.reduce((s, t) => s + (t.price || 0), 0), tot = L.reduce((s, t) => s + (t.price || 0), 0);
-    html += `<button class="day" data-day="${d}"><div><div class="d">${WDN[new Date(d + 'T00:00:00').getDay()]}, ${fmtD(d)}</div><div class="s">${dn.length}/${L.length} việc xong</div></div><div class="m">${money(g) || '0đ'}<small>dự kiến ${money(tot) || '0đ'}</small></div></button>`;
+  document.querySelectorAll('#hSeg button').forEach(b => b.classList.toggle('on', b.dataset.m === hMode));
+  const [a, b, A, B] = hRange(), today = todayStr();
+  const lbl = hMode === 'day' ? `${hRef === today ? 'Hôm nay, ' : WDN[A.getDay()] + ', '}${fmtD(hRef)}`
+    : hMode === 'week' ? `Tuần ${shortD(a)} – ${fmtD(DP.ymd(B))}`
+    : `Tháng ${A.getMonth() + 1}/${A.getFullYear()}`;
+  $('hLabel').textContent = lbl;
+  const inP = days.filter(d => d >= a && d < b);
+  let got = 0, cnt = 0, open = 0, html = '';
+  for (const d of inP) {
+    const L = db.days[d].filter(live_), dn = L.filter(t => t.done).sort((x, y) => sortKey(x) < sortKey(y) ? -1 : 1);
+    open += L.length - dn.length;
+    if (!dn.length) continue;
+    const g = dn.reduce((s, t) => s + (t.price || 0), 0); got += g; cnt += dn.length;
+    if (hMode !== 'day') html += `<div class="sec"><span>${WDN[new Date(d + 'T00:00:00').getDay()]}, ${fmtD(d)}</span><span>${money(g)}</span></div>`;
+    html += dn.map(t => hRow(d, t, false)).join('');
   }
-  $('hist').innerHTML = html + (days.length ? '' : '<div class="empty">Chưa có ngày nào được lưu.</div>');
+  $('hist').innerHTML = `<div class="stat"><div><span>Đã thu</span><b>${money(got) || '0đ'}</b></div><div><span>Việc đã xong</span><b>${cnt}</b></div></div>` +
+    (open ? `<p class="hnote">Còn ${open} việc chưa xong trong ${hMode === 'day' ? 'ngày' : hMode === 'week' ? 'tuần' : 'tháng'} này.</p>` : '') +
+    (html || `<div class="empty">Chưa có việc nào xong trong ${hMode === 'day' ? 'ngày' : hMode === 'week' ? 'tuần' : 'tháng'} này.</div>`);
 }
+$('hSeg').onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; hMode = b.dataset.m; try { localStorage.setItem('delyseTodo.hmode', hMode); } catch (er) {} renderHist(); };
+$('hPrev').onclick = () => hShift(-1);
+$('hNext').onclick = () => hShift(1);
 
 /* ================= Cài đặt ================= */
 const RULES = `{
@@ -733,10 +838,10 @@ function renderSync() {
     <div class="row"><p>Link đồng bộ cho máy khác<small>Mở link này trên máy khác (hoặc dán vào ô Kết nối trong app đã cài ở màn hình chính).</small></p></div>
     <div class="btns">${copyBtn('Sao chép link đồng bộ', deviceLink())}</div>
     <p class="help" style="margin-bottom:0">Ai có link này đều xem và sửa được danh sách, đừng gửi cho người ngoài.</p>`;
-  $('scCard').hidden = false;
   $('scCard').innerHTML = `<h3>Phím tắt iPhone + widget</h3>
-    <p class="help" style="margin-top:0">Tạo 1 lần, khoảng 3 phút. Tên tác vụ ghi cả tiếng Việt và tiếng Anh để dễ tìm.</p>
-    <h4>① Phím tắt “Ghi việc”</h4>
+    <p class="help" style="margin-top:0">Tạo 1 lần, khoảng 3 phút. Có 2 kiểu phím tắt Ghi việc, chọn 1:</p>
+    <ul class="help"><li><b>Kiểu A – nghe bằng Phím tắt:</b> bấm là nói, không mở app. Nhanh nhất.</li><li><b>Kiểu B – nghe bằng bộ nghe của app</b> (giống Delyse Wallet, nghe chuẩn hơn): bấm sẽ mở app và bật micro ngay.</li></ul>
+    <h4>① Phím tắt “Ghi việc” – Kiểu A</h4>
     <ol class="help steps">
       <li>Mở app <b>Phím tắt</b>, bấm <b>+</b>, đặt tên <b>Ghi việc</b>.</li>
       <li>Thêm tác vụ <b>Đọc chính tả văn bản</b> (Dictate Text). Bấm vào chữ ngôn ngữ, chọn <b>Tiếng Việt</b>. <b>Dừng nghe</b>: chọn <b>Sau khi tạm dừng</b>.</li>
@@ -745,6 +850,10 @@ function renderSync() {
       <li>(Nên có) Thêm <b>Hiển thị thông báo</b> (Show Notification), nội dung: <b>Đã ghi:</b> + biến Văn bản được đọc chính tả.</li>
     </ol>
     <div class="btns">${copyBtn('Sao chép link Ghi việc', inbox)}</div>
+    <h4>①′ Phím tắt “Ghi việc” – Kiểu B</h4>
+    <ol class="help steps"><li>Tạo phím tắt mới tên <b>Ghi việc</b>, thêm đúng 1 tác vụ <b>Mở URL</b> (Open URLs), dán link bên dưới.</li>
+    <li>Bấm vào là app mở lên và bắt đầu nghe. Nếu máy chưa cho tự bật micro, bấm nút cam <b>Chạm để nói</b> giữa màn hình.</li></ol>
+    <div class="btns">${copyBtn('Sao chép link Ghi việc kiểu B', `${deviceLink()}#voice`)}</div>
     <h4>② Phím tắt “Hôm nay”</h4>
     <ol class="help steps">
       <li>Tạo phím tắt mới tên <b>Hôm nay</b>, thêm tác vụ <b>Mở URL</b> (Open URLs), dán link bên dưới.</li>
@@ -763,7 +872,7 @@ function renderSync() {
 function renderSet() {
   $('optAuto').checked = db.opt.auto !== false;
   $('names').innerHTML = db.names.map((n, i) => `<button data-i="${i}">${esc(n)}</button>`).join('') || '<span class="help">Chưa có tên nào.</span>';
-  $('scCard').hidden = !sync;
+  if (!sync) $('scCard').innerHTML = `<h3>Phím tắt iPhone + widget</h3><p class="help" style="margin-top:0">Cần bật <b>Đồng bộ realtime</b> trong mục <b>Cài đặt kết nối</b> trước, sau đó hướng dẫn và các link phím tắt sẽ hiện ở đây.</p>`;
   renderSync();
 }
 async function doConnect() {
@@ -816,7 +925,8 @@ const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let rec = null, listening = false, finalTxt = '', baseTxt = '';
 function startRec() {
   if (!SR) { toast('Trình duyệt chưa hỗ trợ giọng nói. Dùng Chrome (Android) hoặc Safari (iPhone).'); return; }
-  rec = new SR(); rec.lang = 'vi-VN'; rec.continuous = true; rec.interimResults = true;
+  rec = new SR(); rec.lang = 'vi-VN'; rec.continuous = false; rec.interimResults = true; rec.maxAlternatives = 1;
+  rec.onstart = () => { $('vGo').hidden = true; };
   finalTxt = ''; baseTxt = $('inp').value.trim();
   rec.onresult = e => {
     let fin = '', intr = '';
@@ -824,14 +934,62 @@ function startRec() {
     finalTxt = fin.trim();
     $('inp').value = [baseTxt, (fin + intr).trim()].filter(Boolean).join(' '); autosize(); preview();
   };
-  rec.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') toast('Chưa được cấp quyền micro. Hãy cho phép micro trong cài đặt trình duyệt.'); else if (e.error !== 'no-speech' && e.error !== 'aborted') toast('Lỗi nhận giọng nói: ' + e.error); };
+  rec.onerror = e => { if (fromLink && (e.error === 'not-allowed' || e.error === 'service-not-allowed')) { fromLink = false; $('vGo').hidden = false; return; } if (e.error === 'not-allowed' || e.error === 'service-not-allowed') toast('Chưa được cấp quyền micro. Hãy cho phép micro trong cài đặt trình duyệt.'); else if (e.error !== 'no-speech' && e.error !== 'aborted') toast('Lỗi nhận giọng nói: ' + e.error); };
   rec.onend = () => {
     listening = false; $('mic').classList.remove('on'); $('listen').classList.remove('on');
     if ($('inp').value.trim() && db.opt.auto !== false && finalTxt) submit();
   };
-  try { rec.start(); listening = true; $('mic').classList.add('on'); $('listen').classList.add('on'); } catch (e) { toast('Không mở được micro'); }
+  try { rec.start(); listening = true; $('mic').classList.add('on'); $('listen').classList.add('on'); } catch (e) { if (fromLink) $('vGo').hidden = false; else toast('Không mở được micro'); }
 }
+let fromLink = false;
+function voiceEntry() {            /* mở từ phím tắt kiểu B: ...#voice */
+  tab = 'vDay'; view = todayStr(); render(); scrollTo(0, 0);
+  $('vGo').hidden = false; fromLink = true;
+  setTimeout(() => { if (!listening) startRec(); }, 250);
+}
+$('vGo').onclick = () => { $('vGo').hidden = true; fromLink = false; if (!listening) startRec(); };
+function routeHash() {
+  const h = location.hash;
+  if (h !== '#voice' && h !== '#today') return;
+  history.replaceState(null, '', location.pathname + location.search);
+  if (h === '#voice') voiceEntry(); else { view = todayStr(); tab = 'vDay'; render(); }
+}
+addEventListener('hashchange', routeHash);
 function stopRec() { try { rec && rec.stop(); } catch (e) {} }
+
+/* ================= Vuốt trái: Sửa / Xoá ================= */
+const ACT_W = 152; let swp = null, suppressClick = false;
+const swHintShown = () => { try { return localStorage.getItem('delyseTodo.swhint') === '1'; } catch (e) { return true; } };
+function closeSw(except) { document.querySelectorAll('.sw.open').forEach(el => { if (el !== except) { el.classList.remove('open'); el.querySelector('.task').style.transform = ''; } }); }
+$('list').addEventListener('pointerdown', e => {
+  const s = e.target.closest('.sw'); if (!s || e.target.closest('.acts')) return;
+  swp = { el: s, x: e.clientX, y: e.clientY, dx: 0, mode: '', base: s.classList.contains('open') ? -ACT_W : 0, id: e.pointerId };
+});
+addEventListener('pointermove', e => {
+  if (!swp || e.pointerId !== swp.id) return;
+  const dx = e.clientX - swp.x, dy = e.clientY - swp.y;
+  if (!swp.mode) {
+    if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.2) { swp.mode = 'h'; closeSw(swp.el); swp.el.classList.add('drag'); }
+    else if (Math.abs(dy) > 8) { swp = null; return; }
+  }
+  if (swp.mode === 'h') {
+    swp.dx = dx;
+    let x = swp.base + dx; if (x > 0) x = 0; if (x < -ACT_W) x = -ACT_W + (x + ACT_W) / 3;
+    swp.el.querySelector('.task').style.transform = `translateX(${x}px)`;
+    if (e.cancelable) e.preventDefault();
+  }
+}, { passive: false });
+function endSw() {
+  if (!swp) return; const s = swp; swp = null; if (s.mode !== 'h') return;
+  s.el.classList.remove('drag');
+  const open = s.base + s.dx < -ACT_W / 2;
+  s.el.classList.toggle('open', open);
+  s.el.querySelector('.task').style.transform = open ? `translateX(${-ACT_W}px)` : '';
+  if (open) { try { localStorage.setItem('delyseTodo.swhint', '1'); } catch (e) {} const h = document.querySelector('.swhint'); if (h) h.remove(); }
+  suppressClick = true; setTimeout(() => suppressClick = false, 80);
+}
+addEventListener('pointerup', endSw); addEventListener('pointercancel', endSw);
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.sw.open')) closeSw(); }, true);
 
 /* ================= Sửa việc ================= */
 let editing = null;
@@ -863,9 +1021,15 @@ $('pickD').onchange = e => { if (e.target.value) { view = e.target.value; render
 $('dTitle').onclick = () => { view = todayStr(); render(); };
 $('tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.v === 'vDay' && tab === 'vDay') view = todayStr(); tab = b.dataset.v; render(); scrollTo(0, 0); };
 $('list').onclick = e => {
+  if (suppressClick) return;
   const b = e.target.closest('[data-act]'); if (!b) return;
-  const id = b.closest('.task').dataset.id, t = (db.days[view] || []).find(x => x.id === id); if (!t) return;
-  if (b.dataset.act === 'tick') { putTask(view, { ...t, done: !t.done, doneAt: !t.done ? Date.now() : null }); renderDay(); if (navigator.vibrate) navigator.vibrate(15); }
+  const s = b.closest('.sw'), id = s.dataset.id, t = (db.days[view] || []).find(x => x.id === id); if (!t) return;
+  const act = b.dataset.act;
+  if (act === 'sedit') { closeSw(); openEdit(view, id); return; }
+  if (act === 'sdel') { closeSw(); delTask(view, id); undoIds = null; render(); undoDel = [view, t]; toast('Đã xoá: ' + ([t.title, t.name].filter(Boolean).join(' ') || t.work), true); return; }
+  if (s.classList.contains('open')) { closeSw(); return; }
+  if (t.moved && act === 'tick') return;
+  if (act === 'tick') { putTask(view, { ...t, done: !t.done, doneAt: !t.done ? Date.now() : null }); renderDay(); if (navigator.vibrate) navigator.vibrate(15); }
   else openEdit(view, id);
 };
 $('carry').onclick = e => {
@@ -910,9 +1074,9 @@ $('vSet').addEventListener('click', async e => {
     unSync(); renderSet(); toast('Đã ngắt đồng bộ. Dữ liệu vẫn còn trên máy này.');
   }
 });
-const dump = () => JSON.stringify({ app: 'Delyse Todo', v: 1, exported: new Date().toISOString(), days: db.days, names: db.names, opt: db.opt }, null, 1);
+const dump = () => JSON.stringify({ app: 'Delyse Day', v: 1, exported: new Date().toISOString(), days: db.days, names: db.names, opt: db.opt }, null, 1);
 $('exp').onclick = () => {
-  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([dump()], { type: 'application/json' })); a.download = `delyse-todo-${todayStr()}.json`; document.body.appendChild(a); a.click(); a.remove(); toast('Đã xuất file sao lưu'); }
+  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([dump()], { type: 'application/json' })); a.download = `delyse-day-${todayStr()}.json`; document.body.appendChild(a); a.click(); a.remove(); toast('Đã xuất file sao lưu'); }
   catch (e) { toast('Không tải được file, hãy dùng “Sao chép dữ liệu”'); }
 };
 $('copyJ').onclick = async () => { try { await navigator.clipboard.writeText(dump()); toast('Đã sao chép dữ liệu'); } catch (e) { toast('Không sao chép được'); } };
@@ -926,7 +1090,7 @@ $('imp').onchange = async e => {
     let ch = false; for (const n of (j.names || [])) if (!db.names.some(x => lc(x) === lc(n))) { db.names.push(n); ch = true; }
     if (ch) putNames();
     render(); toast(`Đã nhập ${list.length} việc (gộp với dữ liệu hiện có)`);
-  } catch (err) { toast('File không đúng định dạng Delyse Todo'); }
+  } catch (err) { toast('File không đúng định dạng Delyse Day'); }
   e.target.value = '';
 };
 $('wipe').onclick = () => {
@@ -963,7 +1127,7 @@ function wake() {
 document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
 addEventListener('online', wake);
 addEventListener('pageshow', e => { if (e.persisted) wake(); });
-if (location.hash === '#today') { view = todayStr(); tab = 'vDay'; }
+
 
 /* ================= PWA + cập nhật trong app ================= */
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
@@ -980,6 +1144,8 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 lockCredit(); credObs.observe(document.body, { childList: true, subtree: true, characterData: true });
 render(); tick();
 if (sync) { connect(); flush(); }
+if (!sync) $('gConn').open = true;
+routeHash();
 }
 
 </script>
