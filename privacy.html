@@ -73,7 +73,7 @@ footer{margin-top:40px;color:var(--mut);font-size:13px;text-align:center}
 <tr><th>Loại dữ liệu</th><th>Cụ thể</th><th>Nguồn</th></tr>
 <tr><td>Tài khoản</td><td>Tên tài khoản, mật khẩu (Firebase lưu ở dạng đã mã hoá một chiều, chúng tôi không xem được), mã định danh tài khoản</td><td>Bạn cung cấp khi đăng ký</td></tr>
 <tr><td>Số điện thoại</td><td>Số điện thoại đã xác minh bằng mã OTP</td><td>Bạn cung cấp; dùng để xác minh và lấy lại mật khẩu</td></tr>
-<tr><td>Đăng nhập Google / Facebook</td><td>Tên hiển thị, địa chỉ email và mã định danh tài khoản Google/Facebook. Chúng tôi <b>không</b> nhận mật khẩu, danh sách bạn bè, bài đăng hay ảnh của bạn</td><td>Google hoặc Meta gửi khi bạn chọn đăng nhập bằng các dịch vụ này</td></tr>
+<tr><td>Đăng nhập Google</td><td>Tên hiển thị, địa chỉ email và mã định danh tài khoản Google. Chúng tôi <b>không</b> nhận mật khẩu Google, danh bạ, email hay tệp của bạn</td><td>Google gửi khi bạn chọn đăng nhập bằng Google</td></tr>
 <tr><td>Dữ liệu Delyse Day</td><td>Công việc bạn ghi: danh xưng và tên khách, nội dung việc, ngày giờ, giá tiền, ghi chú, trạng thái hoàn thành; danh sách tên khách đã nhớ; cài đặt giao diện</td><td>Bạn nhập bằng chữ, giọng nói hoặc Phím tắt iPhone</td></tr>
 <tr><td>Dữ liệu Delyse Wallet</td><td>Khoản chi, khoản thu, số tiền, danh mục, cách thanh toán, ghi chú, ngân sách, từ khoá danh mục; cài đặt giao diện</td><td>Bạn nhập bằng chữ hoặc giọng nói</td></tr>
 <tr><td>Dữ liệu kỹ thuật</td><td>Phiên đăng nhập, mã xác thực tạm thời; thông tin kỹ thuật tối thiểu mà Google xử lý để chống gian lận (reCAPTCHA) khi gửi mã OTP</td><td>Tự động khi dùng app</td></tr>
@@ -97,7 +97,7 @@ footer{margin-top:40px;color:var(--mut);font-size:13px;text-align:center}
 <tr><td>Google – Firebase Authentication</td><td>Quản lý tài khoản, mật khẩu, gửi mã OTP qua SMS</td></tr>
 <tr><td>Google – Firebase Realtime Database</td><td>Lưu và đồng bộ dữ liệu công việc, chi tiêu, thu nhập (máy chủ đặt tại Singapore)</td></tr>
 <tr><td>Google reCAPTCHA</td><td>Chống robot và gian lận khi gửi OTP</td></tr>
-<tr><td>Google Sign-In, Meta (Facebook Login)</td><td>Chỉ khi bạn chọn đăng nhập bằng Google hoặc Facebook</td></tr>
+<tr><td>Google Sign-In</td><td>Chỉ khi bạn chọn đăng nhập bằng Google</td></tr>
 <tr><td>GitHub Pages</td><td>Lưu trữ và phân phối mã nguồn trang web của app (không chứa dữ liệu của bạn)</td></tr>
 <tr><td>Google Fonts</td><td>Tải phông chữ hiển thị</td></tr>
 </table></div>
@@ -137,9 +137,9 @@ footer{margin-top:40px;color:var(--mut);font-size:13px;text-align:center}
 </ul>
 </div>
 <div class="box"><b>Xoá toàn bộ tài khoản và mọi dữ liệu trên máy chủ:</b>
-<p style="margin:6px 0">Gửi yêu cầu qua email <a href="mailto:gacf0124@gmail.com?subject=Y%C3%AAu%20c%E1%BA%A7u%20xo%C3%A1%20t%C3%A0i%20kho%E1%BA%A3n%20Delyse">gacf0124@gmail.com</a> hoặc Zalo <b>0915 00 1613</b>, ghi rõ tên tài khoản (hoặc email Google/Facebook đã dùng để đăng nhập) và số điện thoại đã xác minh. Chúng tôi xác nhận chủ tài khoản qua số điện thoại đó, rồi xoá tài khoản cùng toàn bộ dữ liệu Delyse Day và Delyse Wallet trong vòng 7 ngày làm việc và báo lại cho bạn.</p></div>
-<div class="box"><b>Nếu bạn đăng nhập bằng Facebook:</b>
-<p style="margin:6px 0">Vào Facebook → <b>Cài đặt và quyền riêng tư → Cài đặt → Ứng dụng và trang web</b>, chọn <b>Delyse</b> → <b>Gỡ</b>. Thao tác này ngắt kết nối Facebook với app. Để xoá luôn dữ liệu đã lưu trong app, gửi yêu cầu xoá tài khoản như hướng dẫn ở trên.</p>
+<p style="margin:6px 0">Gửi yêu cầu qua email <a href="mailto:gacf0124@gmail.com?subject=Y%C3%AAu%20c%E1%BA%A7u%20xo%C3%A1%20t%C3%A0i%20kho%E1%BA%A3n%20Delyse">gacf0124@gmail.com</a> hoặc Zalo <b>0915 00 1613</b>, ghi rõ tên tài khoản (hoặc email Google đã dùng để đăng nhập) và số điện thoại đã xác minh. Chúng tôi xác nhận chủ tài khoản qua số điện thoại đó, rồi xoá tài khoản cùng toàn bộ dữ liệu Delyse Day và Delyse Wallet trong vòng 7 ngày làm việc và báo lại cho bạn.</p></div>
+<div class="box"><b>Nếu bạn đăng nhập bằng Google:</b>
+<p style="margin:6px 0">Vào <b>myaccount.google.com → Bảo mật → Kết nối của bên thứ ba</b>, chọn <b>Delyse</b> → <b>Xoá tất cả các kết nối</b>. Thao tác này ngắt kết nối Google với app. Để xoá luôn dữ liệu đã lưu trong app, gửi yêu cầu xoá tài khoản như hướng dẫn ở trên.</p>
 <p style="margin:6px 0">Nếu đăng nhập bằng Google, bạn cũng có thể gỡ quyền tại <b>myaccount.google.com → Bảo mật → Kết nối của bên thứ ba</b>.</p></div>
 
 <h2 id="khach-hang">9. Dữ liệu khách hàng do bạn nhập</h2>
@@ -164,14 +164,14 @@ footer{margin-top:40px;color:var(--mut);font-size:13px;text-align:center}
 <h2>Privacy Policy (English summary)</h2>
 <p>Delyse Day and Delyse Wallet are web apps developed by Delyse Computer (Ho Chi Minh City, Vietnam). Effective 7 December 2026.</p>
 <ul>
-<li><b>Data we collect:</b> account username, password (stored hashed by Firebase), verified phone number, and – if you choose Google or Facebook Login – your name, email address and account ID from that provider. We do not receive your Facebook friends, posts or photos. We also store the content you enter: tasks (customer names, work, time, price, notes) and expenses/incomes (amounts, categories, notes, budgets).</li>
+<li><b>Data we collect:</b> account username, password (stored hashed by Firebase), verified phone number, and – if you choose Google Sign-In – your name, email address and Google account ID. We do not receive your Google password, contacts, mail or files. We also store the content you enter: tasks (customer names, work, time, price, notes) and expenses/incomes (amounts, categories, notes, budgets).</li>
 <li><b>Voice input</b> is converted to text by your browser or operating system (Apple/Google). The apps do not record or store audio.</li>
 <li><b>Purpose:</b> sign-in, account recovery, and syncing your own data between your devices. No advertising, no tracking, no sale of personal data, no AI training.</li>
-<li><b>Processors:</b> Google Firebase (Authentication; Realtime Database hosted in Singapore), Google reCAPTCHA, Google Sign-In, Meta Facebook Login, GitHub Pages (app code hosting), Google Fonts.</li>
+<li><b>Processors:</b> Google Firebase (Authentication; Realtime Database hosted in Singapore), Google reCAPTCHA, Google Sign-In, GitHub Pages (app code hosting), Google Fonts.</li>
 <li><b>Security:</b> HTTPS everywhere; database rules allow each verified account to access only its own data; API key restricted to the app domain; Content Security Policy.</li>
 <li><b>Retention:</b> until you delete it or request account deletion; server data is erased within 7 business days of a deletion request.</li>
 <li><b>Your rights:</b> access, correct, export (Settings → Data, backup &amp; Excel), restrict, object, withdraw consent and request deletion, under Vietnam's Personal Data Protection Law No. 91/2025/QH15.</li>
-<li id="data-deletion"><b>Data deletion:</b> delete items in the app, or email <a href="mailto:gacf0124@gmail.com">gacf0124@gmail.com</a> (or Zalo +84 915 00 1613) with your username or the Google/Facebook email you used and your verified phone number; we delete your account and all Delyse Day / Delyse Wallet data within 7 business days. Facebook users can also remove the “Delyse” app under Facebook Settings → Apps and Websites.</li>
+<li id="data-deletion"><b>Data deletion:</b> delete items in the app, or email <a href="mailto:gacf0124@gmail.com">gacf0124@gmail.com</a> (or Zalo +84 915 00 1613) with your username or the Google email you used and your verified phone number; we delete your account and all Delyse Day / Delyse Wallet data within 7 business days. Google users can also remove “Delyse” under Google Account → Security → Third-party connections.</li>
 <li><b>Children:</b> the apps are not intended for users under 16.</li>
 <li><b>Contact:</b> Delyse Computer, 21/2A Street 42, Binh Trung Ward, Ho Chi Minh City, Vietnam · +84 915 00 1613 · gacf0124@gmail.com</li>
 </ul>
