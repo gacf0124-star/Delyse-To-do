@@ -1,8 +1,8 @@
 {
  "id": "./",
- "name": "Delyse Day",
- "short_name": "Delyse Day",
- "description": "Sổ việc hằng ngày của Delyse Computer: ghi bằng giọng nói, tick việc xong, đồng bộ realtime giữa điện thoại và máy tính.",
+ "name": "Delyse Worker",
+ "short_name": "Worker",
+ "description": "Sổ công việc hằng ngày của Delyse Computer",
  "lang": "vi",
  "start_url": "./",
  "scope": "./",

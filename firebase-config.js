@@ -1,4 +1,4 @@
-/* Cấu hình Firebase cho Delyse Day – file này do bạn tự sửa trên GitHub.
+/* Cấu hình Firebase cho Delyse Worker – file này do bạn tự sửa trên GitHub.
    Cách dán:
    1. Firebase Console → ⚙ Settings → General → kéo xuống "Your apps" → chọn app Web (</>).
    2. Ở "SDK setup and configuration" chọn "Config", sao chép phần { apiKey: …, appId: … }.
