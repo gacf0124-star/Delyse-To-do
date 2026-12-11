@@ -12,7 +12,8 @@
      messagingSenderId: "123…",
      appId: "1:123…:web:abc…"
    };
-   Để null = dùng tài khoản quản trị nội bộ (Delyse + mật khẩu quản trị Delyse House).
+   Bắt buộc phải có cấu hình này: app chỉ đăng nhập bằng tài khoản Firebase (đã bỏ tài khoản quản trị nội bộ).
+   apiKey của Firebase web được phép công khai; hãy giới hạn nó trong Google Cloud (theo tên miền và theo API).
    Các bản cập nhật app sau này KHÔNG gửi kèm file này, nên cấu hình của bạn không bị ghi đè. */
 window.DELYSE_FIREBASE = {
   apiKey: "AIzaSyCJ3ereNHrPKcTX5LCqGX9DZIFuzzHKY6k",
