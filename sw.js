@@ -1,5 +1,5 @@
 /* Delyse Worker – service worker. Ưu tiên mạng (luôn lấy bản mới khi có mạng), mất mạng thì dùng bản đã lưu. */
-const CACHE='delyse_day-v2.9';
+const CACHE='delyse_day-v3.0';
 const CORE=['./','index.html','manifest.webmanifest','firebase-config.js','a/180.png','a/192.png','a/512.png','a/m512.png','a/logo.png','a/v.json'];
 const CROSS=/^https:\/\/(www\.gstatic\.com\/firebasejs\/|fonts\.googleapis\.com\/|fonts\.gstatic\.com\/)/;
 const SCOPE=new URL('./',self.registration.scope);
